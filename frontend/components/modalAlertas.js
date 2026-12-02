@@ -5,7 +5,7 @@ import { Colores } from "../src/theme";
 import { useEffect, useState } from "react";
 
 
-export default function ModalAlertas({visible, cerrarModal, idGasolinera, idUsuario}) {
+export default function ModalAlertas({visible, cerrarModal, gasolinera, idUsuario}) {
 
     const [alertas, setAlertas] = useState([
     ])
@@ -27,7 +27,7 @@ export default function ModalAlertas({visible, cerrarModal, idGasolinera, idUsua
             return;
         }
         const obtenerAlertasGasolinera = async () => {
-            const alertasGasolineraRaw = await fetch(`https://cheapcombapi.duckdns.org/favoritos/alertas/${idUsuario}/${idGasolinera}`);
+            const alertasGasolineraRaw = await fetch(`https://cheapcombapi.duckdns.org/favoritos/alertas/${idUsuario}/${gasolinera?.id}`);
 
             const alertasGasolinera = await alertasGasolineraRaw.json();
             setAlertas(alertasGasolinera);
@@ -35,7 +35,7 @@ export default function ModalAlertas({visible, cerrarModal, idGasolinera, idUsua
         }
 
         obtenerAlertasGasolinera()
-    },[idGasolinera, visible])
+    },[gasolinera?.id, visible])
 
     const crearAlertaComb = async () => {
         if (precioObjetivo.trim() == "") {
@@ -49,7 +49,7 @@ export default function ModalAlertas({visible, cerrarModal, idGasolinera, idUsua
         try {
             const creacionAlerta = {
                 "id_usuario": String(idUsuario), 
-                "id_gasolinera": String(idGasolinera), 
+                "id_gasolinera": String(gasolinera?.id), 
                 "tipo_combustible": opcionesCombustible.find(combustible => combustible.id === idSeleccionado).nombre,
                 "precio_limite": precioFinal
             };
@@ -67,7 +67,7 @@ export default function ModalAlertas({visible, cerrarModal, idGasolinera, idUsua
             } else {
                 const respuestaMaquetada = await respuesta.json();
                 const alertaCreada = {
-                    "id": respuestaMaquetada.id_alerta,
+                    "id_alerta": respuestaMaquetada.id_alerta,
                     "tipo_combustible": opcionesCombustible.find(combustible => combustible.id == idSeleccionado).nombre,
                     "precio_objetivo": precioFinal
                 };
@@ -147,7 +147,7 @@ export default function ModalAlertas({visible, cerrarModal, idGasolinera, idUsua
                                 </TouchableOpacity>
                             </View>
                             <View style={estilos.zonaTitulo}>
-                                <Text style={estilos.titulo} >Alerta Esclatoil - Reus</Text>
+                                <Text style={estilos.titulo} >Alertas {gasolinera?.nombre} - {gasolinera?.municipio}</Text>
                             </View>
                             <View style={estilos.zonaAlertaCreada}>
                                 <FlatList data={alertas} keyExtractor={(item) => item.id_alerta} renderItem={pintarAlerta} showsVerticalScrollIndicator={true} style={{maxHeight: 80}}

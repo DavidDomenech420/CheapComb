@@ -66,7 +66,7 @@ export default function TarjetaGasolinera({ datosGasolinera, abierta, alternarDe
 
     const abrirAlertas = () => {
         if (abrirAlertasFav) {
-            abrirAlertasFav(datosGasolinera.id)
+            abrirAlertasFav(datosGasolinera)
         }
     }
 
@@ -86,7 +86,7 @@ export default function TarjetaGasolinera({ datosGasolinera, abierta, alternarDe
                         <Text style={estilos.titulo}>{datosGasolinera.nombre}</Text>
                     </View>
                     {paginaFavorito && (
-                        <TouchableOpacity onPress={() => abrirAlertasFav(datosGasolinera.id)}>
+                        <TouchableOpacity onPress={() => abrirAlertasFav(datosGasolinera)}>
                             <Ionicons name='notifications' size={20} color='yellow' />
                         </TouchableOpacity>
                     )}

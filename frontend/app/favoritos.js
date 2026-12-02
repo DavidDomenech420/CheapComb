@@ -24,7 +24,7 @@ export default function PantallaFavorito() {
     const [idGasolineraAbierta, setIdGasolineraAbierta] = useState(null);
 
     // Guardamos el ID de la gasolinera que queremos ver las alertas
-    const [idGasolineraAlertas, setIdGasolineraAlertas] = useState(null)
+    const [datosGasolineraAlertas, setDatosGasolineraAlertas] = useState(null)
     const [popUpAlertasAbierto, setPopUpAlertasAbierto] = useState(false)
 
     // Funciones 
@@ -122,8 +122,8 @@ export default function PantallaFavorito() {
         setGasolinerasFavoritas(listaActualizada)
     }
 
-    const abrirAlertasGasolinera = (idGasolineraFav) => {
-        setIdGasolineraAlertas(idGasolineraFav)
+    const abrirAlertasGasolinera = (datosGasolinera) => {
+        setDatosGasolineraAlertas(datosGasolinera)
         setPopUpAlertasAbierto(true)
     }
 
@@ -166,7 +166,7 @@ export default function PantallaFavorito() {
             <ModalAlertas 
                 visible={popUpAlertasAbierto}
                 cerrarModal={() => setPopUpAlertasAbierto(false)}
-                idGasolinera={idGasolineraAlertas}
+                gasolinera={datosGasolineraAlertas}
                 idUsuario={Application.getAndroidId()}
             />
             <View style={estilos.contenedorFiltros}>
