@@ -11,8 +11,6 @@ import { Colores } from "../src/theme";
 import ModalAlertas from '../components/modalAlertas';
 import TarjetaGasolinera  from "../components/tarjetaGasolinera";
 
-// TODO: Si no hay favoritos poner un texto indicando que no hay favoritos para cargar
-
 export default function PantallaFavorito() {
     const [gasolinerasFavoritas, setGasolinerasFavoritas] = useState([])
     const [cargandoDatos, setCargandoDatos] = useState(true)
@@ -40,16 +38,18 @@ export default function PantallaFavorito() {
                     const favoritos = await gasolinerasFavoritasRaw.json()
                     setGasolinerasFavoritas(favoritos)
 
-                    const suscripcionRadar = await Location.watchPositionAsync({
-                        accuracy: Location.Accuracy.Balanced,
-                        distanceInterval: 500,
-                        timeInterval: 60000,
-                    },
-                    // Funcion que se llama cada vez que actualizamos radar
-                    (ubicacionActualizada) => {
-                        setLatitudUsuario(ubicacionActualizada.coords.latitude)
-                        setLongitudUsuario(ubicacionActualizada.coords.longitude)
-                    })
+                    const suscripcionRadar = await Location.watchPositionAsync(
+                        {
+                            accuracy: Location.Accuracy.Balanced,
+                            distanceInterval: 500,
+                            timeInterval: 60000,
+                        },
+                        // Funcion que se llama cada vez que actualizamos radar
+                        (ubicacionActualizada) => {
+                            setLatitudUsuario(ubicacionActualizada.coords.latitude)
+                            setLongitudUsuario(ubicacionActualizada.coords.longitude)
+                        }
+                    )
                 } catch (error) {
                     console.error("Ha habido un error descargando los datos de la API: " + error);
                     
@@ -76,9 +76,8 @@ export default function PantallaFavorito() {
     };
 
     const favoritosOrdenados = [...gasolinerasFavoritas].sort((a, b) => {
-        // NOTA: Ajusta "precio_gasolina_95_e5" al combustible que uses por defecto
-        const precioA = a.precio_gasolina_95_e5;
-        const precioB = b.precio_gasolina_95_e5;
+        const precioA = a.precio_gasoleo_a;
+        const precioB = b.precio_gasoleo_a;
     
         if (orden === 'precio') {
             return precioA - precioB;

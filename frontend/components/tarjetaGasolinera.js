@@ -16,6 +16,7 @@ export default function TarjetaGasolinera({ datosGasolinera, abierta, alternarDe
     const alternarFavorito = async () => {
         const nuevoEstado = !favorito
         setFavorito(nuevoEstado);
+        // Hacemos el cambio visual instantaneo y luego confirmamos con la base de datos, si hay algun error con la base de datos se deshace el cambio
         nuevoEstado ? ToastAndroid.show(`${datosGasolinera.nombre} se ha añadido a favoritos`, ToastAndroid.SHORT): ToastAndroid.show(`${datosGasolinera.nombre} se ha eliminado de favoritos`, ToastAndroid.SHORT)
 
         const idUsuario = Application.getAndroidId()
@@ -96,6 +97,17 @@ export default function TarjetaGasolinera({ datosGasolinera, abierta, alternarDe
 
                 {/* Precios Combustibles */}
                 <View style={estilos.columnaDerecha}>
+                    {datosGasolinera.precio_gasoleo_a && (
+                        <View style={estilos.pastillaPrecio}>
+                            <View style={estilos.pastillaMitadIzquierda}>
+                                <Text style={estilos.textoCombustible}>Gasoleo A</Text>
+                            </View>
+                            <View style={estilos.pastillaMitadDerecha}>
+                                <Text style={estilos.textoPrecio}>{datosGasolinera.precio_gasoleo_a} €/L</Text>
+                            </View>
+                        </View>
+                    )}
+
 
                     {datosGasolinera.precio_gasolina_95_e5 && (
                         <View style={estilos.pastillaPrecio}>
@@ -108,16 +120,6 @@ export default function TarjetaGasolinera({ datosGasolinera, abierta, alternarDe
                         </View>
                     )}
                     
-                    {datosGasolinera.precio_gasoleo_a && (
-                        <View style={estilos.pastillaPrecio}>
-                            <View style={estilos.pastillaMitadIzquierda}>
-                                <Text style={estilos.textoCombustible}>Gasoleo A</Text>
-                            </View>
-                            <View style={estilos.pastillaMitadDerecha}>
-                                <Text style={estilos.textoPrecio}>{datosGasolinera.precio_gasoleo_a} €/L</Text>
-                            </View>
-                        </View>
-                    )}
                 </View>
             </View>
 

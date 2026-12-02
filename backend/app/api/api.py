@@ -38,13 +38,13 @@ def obtener_gasolineras_radio_10_km(bd: Session = Depends(obtener_sesion_bd), ra
     
     # Zona de selección de orden
     if(orden == "precio"):
-        consulta = consulta.order_by(Gasolinera.precio_gasolina_95_e5.asc())
+        consulta = consulta.order_by(Gasolinera.precio_gasoleo_a.asc())
     elif (orden == "distancia"):
         consulta = consulta.order_by(Gasolinera.ubicacion_geometrica.ST_Distance(punto_postgis).asc())
     elif (orden == "mix"):
         consulta = consulta.order_by(
             (
-                (Gasolinera.precio_gasolina_95_e5 * 1000) +
+                (Gasolinera.precio_gasoleo_a * 1000) +
                 Gasolinera.ubicacion_geometrica.ST_Distance(punto_postgis)
             ).asc())
 

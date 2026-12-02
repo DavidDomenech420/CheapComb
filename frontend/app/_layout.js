@@ -14,6 +14,7 @@ export default function NavegacionInferior() {
 
     useEffect(() => {
         const comprobarPrimeraEntrada = async () => {
+            // Miramos en el almacenamiento del dispositivo si ya ha visto el tutorial.
             let veterano = await AsyncStorage.getItem('tutorial_completado')
             if (veterano == null) {
                 setMostrarTutorial(true)
@@ -55,6 +56,7 @@ export default function NavegacionInferior() {
         );
     };
 
+    // Si mostrar tutorial es Null, todavia estamos buscando si el usuario ya lo ha visti
     if (mostrarTutorial == null) {
         return (
             <View style={estilos.contenedor}>
@@ -62,6 +64,7 @@ export default function NavegacionInferior() {
             </View>
         )
     } else if (!mostrarTutorial) {
+        // El usuario ya ha visto el tutorial asi que mostramos el header y el footer con la navegacion por las dos ventanas
         return (
             <Tabs screenOptions={{
                 tabBarActiveTintColor: Colores.principal,
@@ -78,7 +81,6 @@ export default function NavegacionInferior() {
                 headerLeft: () => (
                     <View style={{ marginLeft: 15, marginRight: 0 }}>
                         <Image 
-                            // Ajusta esta ruta dependiendo de dónde guardes la imagen exactamente
                             source={require('../assets/logo.png')} 
                             style={{ width: 60, height: 60, borderRadius: 17.5 }} 
                             resizeMode="contain"
@@ -106,6 +108,7 @@ export default function NavegacionInferior() {
             </Tabs>
         )    
     } else {
+        // Mostramos el tutorial como un slider
         return (
             <AppIntroSlider 
                 data={diapositivasTutorial}

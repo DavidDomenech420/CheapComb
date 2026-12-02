@@ -83,6 +83,7 @@ export default function ModalAlertas({visible, cerrarModal, gasolinera, idUsuari
 
     const eliminarAlertaComb = (idAlerta) => {
         idAlerta = parseInt(idAlerta)
+        // Creamos un PopUp para que el usuario confirme la eliminacion de la alerta
         Alert.alert(
             "Eliminar Alerta",
             "¿Estás seguro de que quieres borrar esta alerta?",

@@ -30,12 +30,10 @@ export default function PantallaInicio() {
     const [salto, setSalto] = useState(0)
     const [cargarMas, setCargarMas] = useState(false)
 
-    // TODO: Si no hay gasolineras cerca poner un texto indicando que no hay gasolineras para cargar
-
-
     useFocusEffect(
         useCallback(() => {
             const obtenerGasolinerasFav = async () => {
+                // Queremos las favoritas para poner la estrella a las gasolineras favoritas y poder diferenciarlas
                 try {
                     const idUsuario = Application.getAndroidId()
                     const gasolinerasFavoritasRaw = await fetch(`https://cheapcombapi.duckdns.org/favoritos/${idUsuario}?tiempo=${Date.now()}`);

@@ -45,6 +45,7 @@ def revisar_alertas_gasolinera(bd: Session):
         elif tipo_combustible_alerta == "Gases Licuados":
             precio_alerta = gasolinera.precio_gases_licuados_petroleo
 
+        # Miramos si esta en la cache de usuarios para ahorrarnos una consulta, si no es asi hacemos la busqueda y lo añadimos en la cache
         if alerta.id_usuario in cache_usuarios:
             usuario = cache_usuarios[alerta.id_usuario]
         else:
@@ -55,13 +56,17 @@ def revisar_alertas_gasolinera(bd: Session):
             continue
 
         if precio_alerta is not None:
+            # El precio es menor que el de precio objetivo y no estaba la alerta activa
             if precio_alerta <= alerta.precio_objetivo and alerta.oferta_activa == False:
                 alerta.oferta_activa = True
                 titulo = "Combustible en Oferton!"
                 msg =f"La gasolinera ({gasolinera.nombre}- {gasolinera.direccion}) ha bajado a {precio_alerta}€ el combustible {tipo_combustible_alerta}."
+                
+                # Se envia la alerta  a todos los dispositivos que tiene el usuario registrado
                 for dispositivo in usuario.dispositivos:
                     enviar_notif_push(dispositivo.token, titulo, msg)
 
+            # El precio es mayor por 2 centimos de diferencia que el precio objetivo y la alerta estaba activa
             elif precio_alerta > alerta.precio_objetivo + 0.02 and alerta.oferta_activa == True:
                 alerta.oferta_activa = False
                 titulo = "Subida de Precio!"
